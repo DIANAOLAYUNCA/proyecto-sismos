@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórico de sismos | CSSP</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <script th:src="@{/js/app.js}" defer></script>
+    <style>
+        .barra { background: #e2e8f0; border-radius: 999px; height: 26px; overflow: hidden; margin: 0.75rem 0; }
+        .barra-relleno { background: linear-gradient(90deg, #2563eb, #38bdf8); height: 100%; width: 0;
+                         color: #fff; font-weight: 700; font-size: 0.85rem; line-height: 26px; text-align: right;
+                         padding-right: 0.6rem; box-sizing: border-box; transition: width 0.3s ease; white-space: nowrap; }
+        .barra-relleno.ok { background: linear-gradient(90deg, #059669, #34d399); }
+        .barra-relleno.aviso { background: linear-gradient(90deg, #d97706, #fbbf24); }
+        .cifras { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0.25rem 0 0.5rem; }
+        .cifras strong { font-size: 1.1rem; }
+        .hilo { font-family: Consolas, monospace; background: #eef2ff; color: #1e3a8a; padding: 0.1rem 0.45rem; border-radius: 4px; }
+        .errores-importacion { max-height: 220px; overflow: auto; font-size: 0.85rem; margin: 0.5rem 0 0; padding-left: 1.2rem; }
+    </style>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="contenedor">
+    <header>
+        <span class="version">Sistema de sismos</span>
+        <h1>Importar histórico de sismos (segundo plano)</h1>
+    </header>
+    <div class="alerta alerta-error" th:if="${error}" th:text="${error}"></div>
+
+    <!-- Progreso de la importación lanzada: lo actualiza el script consultando /estado -->
+    <section class="tarjeta" th:if="${progreso}" id="progreso"
+             th:attr="data-url=@{/importacion/sismos/{id}/estado(id=${progreso.id})}">
+        <h2 th:text="${'Importación #' + progreso.id + ': ' + progreso.archivo}">Importación</h2>
+        <p class="nota">
+            Estado: <strong id="p-estado" th:text="${progreso.estado}">EN_COLA</strong> ·
+            Hilo: <span class="hilo" id="p-hilo" th:text="${progreso.hilo != null ? progreso.hilo : 'esperando un hilo libre'}">-</span> ·
+            Tiempo: <span id="p-segundos">0</span> s
+        </p>
+        <div class="barra"><div class="barra-relleno" id="p-barra">0%</div></div>
+        <div class="cifras">
+            <span>Procesadas: <strong id="p-procesadas">0</strong> / <strong th:text="${progreso.total}">0</strong></span>
+            <span>Importadas: <strong id="p-importadas">0</strong></span>
+            <span>Omitidas (ya existían): <strong id="p-omitidas">0</strong></span>
+            <span>Rechazadas: <strong id="p-rechazadas">0</strong></span>
+        </div>
+        <p class="nota" id="p-mensaje">La importación corre en un hilo de fondo: puede seguir usando el sistema mientras termina.</p>
+        <ul class="errores-importacion" id="p-errores"></ul>
+        <div class="acciones" id="p-acciones" style="display: none">
+            <a class="boton" th:href="@{/eventos(orden='fecha',dir='asc')}">Ver sismos</a>
+            <a class="boton" th:href="@{/importacion/sismos}">Nueva importación</a>
+        </div>
+    </section>
+
+    <section class="tarjeta">
+        <h2>¿Cómo funciona?</h2>
+        <p class="nota">
+            Al importar, el servidor valida las columnas, registra la importación y entrega el trabajo a un
+            <strong>pool de <span th:text="${hilos}">2</span> hilos</strong>. La página responde enseguida y la barra
+            muestra el avance real. Los sismos se guardan en lotes de 100, cada lote en su propia transacción, y los
+            códigos que ya existen se omiten, así que se puede repetir la carga sin duplicar datos. Cada importación
+            queda registrada en el historial de abajo.
+        </p>
+    </section>
+
+    <section class="tarjeta">
+        <h2>Archivo de ejemplo</h2>
+        <p class="nota">
+            <strong th:text="${archivoEjemplo}">sismos_historico.csv</strong>: 2000 sismos de ejemplo (2021-2025),
+            generados para la demostración, que usan las estaciones EST-001 y EST-002, los departamentos del ubigeo y los
+            tipos de alerta INFO, PREV, ALER y EMER.
+        </p>
+        <form method="post" th:action="@{/importacion/sismos/ejemplo}" class="acciones">
+            <button type="submit">Importar archivo de ejemplo</button>
+        </form>
+    </section>
+
+    <section class="tarjeta">
+        <h2>Importar su propio archivo</h2>
+        <p class="nota">CSV en UTF-8 separado por comas. Columnas: <span th:text="${columnas}"></span>.
+            Fecha con formato <code>aaaa-mm-dd hh:mm</code>; estación, ubicación, alerta y nivel por su código;
+            <code>nivel</code> y <code>estado</code> pueden ir vacíos (estado por defecto: CERRADO).</p>
+        <form method="post" enctype="multipart/form-data" th:action="@{/importacion/sismos}" class="formulario formulario-columna">
+            <label>Archivo CSV
+                <input type="file" name="archivo" accept=".csv,text/csv" required>
+            </label>
+            <div class="acciones">
+                <button type="submit">Importar en segundo plano</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="tarjeta">
+        <h2>Historial de importaciones</h2>
+        <div class="tabla-scroll">
+            <table>
+                <thead>
+                <tr><th>#</th><th>Archivo</th><th>Usuario</th><th>Inicio</th><th>Fin</th><th>Total</th><th>Procesados</th><th>Errores</th><th>Estado</th></tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(recientes)}"><td colspan="9" class="vacio">Todavía no hay importaciones.</td></tr>
+                <tr th:each="h : ${recientes}">
+                    <td th:text="${h.id}"></td>
+                    <td th:text="${h.nombreArchivo}"></td>
+                    <td th:text="${h.usuario.usuario}"></td>
+                    <td th:text="${#temporals.format(h.fechaInicio, 'dd/MM/yyyy HH:mm:ss')}"></td>
+                    <td th:text="${h.fechaFin != null ? #temporals.format(h.fechaFin, 'dd/MM/yyyy HH:mm:ss') : '-'}"></td>
+                    <td th:text="${h.totalRegistros}"></td>
+                    <td th:text="${h.registrosProcesados}"></td>
+                    <td th:text="${h.registrosError}"></td>
+                    <td th:text="${h.estado}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="nota"><a th:href="@{/importacion}">Volver a la importación de catálogos</a></p>
+    </section>
+</main>
+<script>
+(function () {
+    const caja = document.getElementById('progreso');
+    if (!caja) return;
+    const url = caja.dataset.url;
+    const $ = id => document.getElementById(id);
+    let vioEnCurso = false;
+    function pintar(p) {
+        $('p-estado').textContent = p.estado;
+        $('p-hilo').textContent = p.hilo || 'esperando un hilo libre';
+        $('p-segundos').textContent = p.segundos.toFixed(1);
+        $('p-procesadas').textContent = p.procesadas;
+        $('p-importadas').textContent = p.importadas;
+        $('p-omitidas').textContent = p.omitidas;
+        $('p-rechazadas').textContent = p.rechazadas;
+        const barra = $('p-barra');
+        barra.style.width = Math.max(p.porcentaje, 6) + '%';
+        barra.textContent = p.porcentaje + '%';
+        const errores = $('p-errores');
+        errores.innerHTML = '';
+        p.errores.forEach(e => { const li = document.createElement('li'); li.textContent = e; errores.appendChild(li); });
+        if (!p.terminado) vioEnCurso = true;
+        if (p.terminado) {
+            barra.classList.add(p.estado === 'COMPLETADO' ? 'ok' : 'aviso');
+            $('p-mensaje').textContent = p.estado === 'COMPLETADO'
+                ? 'Importación terminada sin errores.'
+                : 'Importación terminada: revise las filas rechazadas.';
+            $('p-acciones').style.display = '';
+            // Si la vimos avanzar, se recarga una vez para mostrar el historial actualizado.
+            if (vioEnCurso) setTimeout(() => location.reload(), 1500);
+        }
+        return p.terminado;
+    }
+    function consultar() {
+        fetch(url, { headers: { 'Accept': 'application/json' } })
+            .then(r => r.ok ? r.json() : Promise.reject(r.status))
+            .then(p => { if (!pintar(p)) setTimeout(consultar, 400); })
+            .catch(() => { $('p-mensaje').textContent = 'No se pudo consultar el avance. Recargue la página.'; });
+    }
+    consultar();
+})();
+</script>
+</body>
+</html>

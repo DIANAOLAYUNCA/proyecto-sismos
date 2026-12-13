@@ -26,6 +26,10 @@ public interface EventoRepository extends JpaRepository<Evento, Integer> {
 
     boolean existsByCodigoIgnoreCase(String codigo);
 
+    /** Solo los códigos: la importación del histórico los usa para detectar duplicados sin cargar los sismos. */
+    @Query("select e.codigo from Evento e")
+    List<String> codigos();
+
     List<Evento> findByEstacion_Id(int estacionId);
 
     List<Evento> findByUbicacion_Distrito_Id(int distritoId);
