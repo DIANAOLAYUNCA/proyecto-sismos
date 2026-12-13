@@ -14,6 +14,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import java.util.Map;
 import pe.edu.cssp.web.paginacion.PaginaVista;
 import pe.edu.cssp.web.paginacion.Paginacion;
+import pe.edu.cssp.service.MapaEstacionService;
 
 @Controller
 @RequestMapping("/estaciones")
@@ -28,7 +29,10 @@ public class EstacionController {
             "estado", "estado,id");
 
     private final EstacionService estacionService;
-    public EstacionController(EstacionService estacionService) { this.estacionService = estacionService; }
+    private final MapaEstacionService mapaEstacionService;
+    public EstacionController(EstacionService estacionService, MapaEstacionService mapaEstacionService) {
+        this.estacionService = estacionService; this.mapaEstacionService = mapaEstacionService;
+    }
 
     @GetMapping
     public String listar(@RequestParam(name = "q", required = false) String texto,
@@ -50,7 +54,10 @@ public class EstacionController {
 
     @GetMapping("/{id}")
     public String detalle(@PathVariable int id, Model model) {
-        model.addAttribute("estacion", estacionService.buscarPorId(id));
+        Estacion estacion = estacionService.buscarPorId(id);
+        model.addAttribute("estacion", estacion);
+        model.addAttribute("mapaEmbedUrl", mapaEstacionService.urlEmbed(estacion).orElse(null));
+        model.addAttribute("mapaBusquedaUrl", mapaEstacionService.urlBusqueda(estacion));
         return "estaciones/detalle";
     }
 
@@ -81,6 +88,7 @@ public class EstacionController {
         f.setId(id);
         f.setCodigo(e.getCodigo());
         f.setNombre(e.getNombre());
+        f.setDireccion(e.getDireccion());
         f.setUbicacionId(e.getUbicacion().getId());
         if (e.getDistrito() != null) f.setDistritoId(e.getDistrito().getId());
         f.setLatitud(e.getLatitud());

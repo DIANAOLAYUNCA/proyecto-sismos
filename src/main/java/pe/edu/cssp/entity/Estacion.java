@@ -29,6 +29,9 @@ public class Estacion {
 
     @Column(name = "nombre", nullable = false, length = 150)
     private String nombre;
+    
+    @Column(name = "direccion", length = 220)
+    private String direccion;
 
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "ubicacion_id", nullable = false)
@@ -195,5 +198,13 @@ public class Estacion {
 
     public void setEventos(List<Evento> eventos) {
         this.eventos = eventos;
+    }
+    
+    public String getDireccion() {
+        return direccion;
+    }
+
+    public void setDireccion(String direccion) {
+        this.direccion = direccion;
     }
 }

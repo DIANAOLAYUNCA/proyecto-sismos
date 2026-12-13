@@ -17,6 +17,7 @@ import java.util.Map;
 import org.springframework.data.domain.Page;
 import pe.edu.cssp.web.paginacion.PaginaVista;
 import pe.edu.cssp.web.paginacion.Paginacion;
+import pe.edu.cssp.service.MapaEventoService;
 
 @Controller
 @RequestMapping("/eventos")
@@ -34,7 +35,11 @@ public class EventoController {
             "estado", "estado,id");
 
     private final EventoService eventoService;
-    public EventoController(EventoService eventoService) { this.eventoService = eventoService; }
+    private final MapaEventoService mapaEventoService;
+    public EventoController(EventoService eventoService, MapaEventoService mapaEventoService) {
+        this.eventoService = eventoService;
+        this.mapaEventoService = mapaEventoService;
+    }
 
     @GetMapping
     public String listar(@RequestParam(required = false) String codigo,
@@ -68,7 +73,10 @@ public class EventoController {
 
     @GetMapping("/{id}")
     public String detalle(@PathVariable int id, Model model) {
-        model.addAttribute("evento", eventoService.buscarPorId(id));
+        Evento evento = eventoService.buscarPorId(id);
+        model.addAttribute("evento", evento);
+        model.addAttribute("mapaEmbedUrl", mapaEventoService.urlEmbed(evento).orElse(null));
+        model.addAttribute("mapaBusquedaUrl", mapaEventoService.urlBusqueda(evento));
         return "sismos/detalle";
     }
 

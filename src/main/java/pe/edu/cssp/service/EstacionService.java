@@ -106,6 +106,7 @@ public class EstacionService {
                 .orElseThrow(() -> new ReglaNegocioException("Seleccione una ubicación activa."));
         estacion.setCodigo(codigo);
         estacion.setNombre(form.getNombre().trim());
+        estacion.setDireccion(form.getDireccion() == null || form.getDireccion().isBlank() ? null : form.getDireccion().trim());
         estacion.setUbicacion(ubicacion);
         estacion.setDistrito(distritoService.elegir(form.getDistritoId(), ubicacion, estacion.getDistrito()));
         estacion.setLatitud(form.getLatitud());

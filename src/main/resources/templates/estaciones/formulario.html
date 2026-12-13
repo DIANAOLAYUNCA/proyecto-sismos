@@ -29,6 +29,10 @@
                 <input th:field="*{nombre}" th:errorclass="campo-invalido" maxlength="150" required>
                 <span class="mensaje-campo" th:errors="*{nombre}"></span>
             </label>
+            <label>Dirección (opcional)
+                <input th:field="*{direccion}" th:errorclass="campo-invalido" maxlength="220">
+                <span class="mensaje-campo" th:errors="*{direccion}"></span>
+            </label>
             <label>Ubicación
                 <select th:field="*{ubicacionId}" th:errorclass="campo-invalido" required>
                     <option value="">Seleccione...</option>

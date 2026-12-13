@@ -15,6 +15,8 @@ public class EstacionForm {
     @NotBlank(message = "El nombre es obligatorio.")
     @Size(max = 150, message = "El nombre debe tener como máximo 150 caracteres.")
     private String nombre;
+    @Size(max = 220, message = "La dirección debe tener como máximo 220 caracteres.")
+    private String direccion;
     @NotNull(message = "Seleccione una ubicación.")
     @UbicacionActiva
     private Integer ubicacionId;
@@ -59,6 +61,14 @@ public class EstacionForm {
 
     public void setNombre(String nombre) {
         this.nombre = nombre;
+    }
+    
+    public String getDireccion() {
+        return direccion;
+    }
+
+    public void setDireccion(String direccion) {
+        this.direccion = direccion;
     }
 
     public Integer getDistritoId() {
