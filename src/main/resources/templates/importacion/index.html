@@ -24,6 +24,14 @@
         </form>
     </section>
 
+    <section class="tarjeta">
+        <h2>Histórico de sismos (en segundo plano)</h2>
+        <p class="nota">Importa miles de sismos en un <strong>hilo de fondo</strong> con barra de progreso e historial de importaciones.</p>
+        <div class="acciones">
+            <a class="boton" th:href="@{/importacion/sismos}">Ir a la importación del histórico</a>
+        </div>
+    </section>
+
     <section class="tarjeta" th:each="c : ${catalogos}">
         <h2 th:text="${c.titulo}">Catálogo</h2>
         <p class="nota">Columnas esperadas: <span th:text="${#strings.listJoin(c.columnas, ', ')}"></span>. <span th:text="${c.formato}">Archivo en UTF-8 separado por comas</span>.</p>
