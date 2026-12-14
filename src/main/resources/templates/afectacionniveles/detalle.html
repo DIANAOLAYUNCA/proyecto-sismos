@@ -27,8 +27,8 @@
         </dl>
     </section>
     <nav class="acciones">
-        <a class="boton" th:href="@{/afectacionniveles/{id}/editar(id=${nivel.id})}">Editar</a>
-        <a class="enlace-peligro" th:href="@{/afectacionniveles/{id}/eliminar(id=${nivel.id})}">Eliminar</a>
+        <a th:if="${@permisos.esAdmin()}" class="boton" th:href="@{/afectacionniveles/{id}/editar(id=${nivel.id})}">Editar</a>
+        <a th:if="${@permisos.esAdmin()}" class="enlace-peligro" th:href="@{/afectacionniveles/{id}/eliminar(id=${nivel.id})}">Eliminar</a>
         <a th:href="@{/afectacionniveles}">Volver a la lista</a>
     </nav>
 </main>

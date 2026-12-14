@@ -29,8 +29,8 @@
         </dl>
     </section>
     <nav class="acciones">
-        <a class="boton" th:href="@{/ubicaciones/{id}/editar(id=${ubicacion.id})}">Editar</a>
-        <a class="enlace-peligro" th:if="${ubicacion.estado == 'ACTIVO'}" th:href="@{/ubicaciones/{id}/eliminar(id=${ubicacion.id})}">Eliminar</a>
+        <a th:if="${@permisos.esAdmin()}" class="boton" th:href="@{/ubicaciones/{id}/editar(id=${ubicacion.id})}">Editar</a>
+        <a class="enlace-peligro" th:if="${(ubicacion.estado == 'ACTIVO') and @permisos.esAdmin()}" th:href="@{/ubicaciones/{id}/eliminar(id=${ubicacion.id})}">Eliminar</a>
         <a th:href="@{/ubicaciones}">Volver a la lista</a>
     </nav>
 </main>

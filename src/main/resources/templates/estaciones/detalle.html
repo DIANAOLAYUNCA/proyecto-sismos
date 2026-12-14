@@ -50,8 +50,8 @@
     </div>
      
     <nav class="acciones">
-        <a class="boton" th:href="@{/estaciones/{id}/editar(id=${estacion.id})}">Editar</a>
-        <a class="enlace-peligro" th:if="${estacion.estado == 'ACTIVA'}" th:href="@{/estaciones/{id}/eliminar(id=${estacion.id})}">Eliminar</a>
+        <a th:if="${@permisos.puede('ESTACION','ACTUALIZAR')}" class="boton" th:href="@{/estaciones/{id}/editar(id=${estacion.id})}">Editar</a>
+        <a class="enlace-peligro" th:if="${(estacion.estado == 'ACTIVA') and @permisos.puede('ESTACION','ELIMINAR')}" th:href="@{/estaciones/{id}/eliminar(id=${estacion.id})}">Eliminar</a>
         <a th:href="@{/estaciones}">Volver a la lista</a>
     </nav>
 </main>

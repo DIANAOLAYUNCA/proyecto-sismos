@@ -53,9 +53,9 @@
         </section>
      </div>
     <nav class="acciones">
-        <a class="boton" th:href="@{/eventos/{id}/editar(id=${evento.id})}">Editar</a>
-        <a class="enlace-peligro" th:if="${evento.estado != 'INACTIVO'}" th:href="@{/eventos/{id}/eliminar(id=${evento.id})}">Eliminar</a>
-        <a th:if="${evento.estado != 'INACTIVO'}" th:href="@{/reportes-dano/nuevo(eventoId=${evento.id})}">Registrar reporte de daño</a>
+        <a th:if="${@permisos.puede('EVENTO','ACTUALIZAR')}" class="boton" th:href="@{/eventos/{id}/editar(id=${evento.id})}">Editar</a>
+        <a class="enlace-peligro" th:if="${(evento.estado != 'INACTIVO') and @permisos.puede('EVENTO','ELIMINAR')}" th:href="@{/eventos/{id}/eliminar(id=${evento.id})}">Eliminar</a>
+        <a th:if="${(evento.estado != 'INACTIVO') and @permisos.puede('REPORTE','CREAR')}" th:href="@{/reportes-dano/nuevo(eventoId=${evento.id})}">Registrar reporte de daño</a>
         <a th:href="@{/reportes-dano(eventoId=${evento.id})}">Ver reportes de daño</a>
         <a th:href="@{/eventos}">Volver a la lista</a>
     </nav>

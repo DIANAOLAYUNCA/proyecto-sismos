@@ -30,8 +30,8 @@
         </dl>
     </section>
     <nav class="acciones">
-        <a class="boton" th:href="@{/tipos-dano/{id}/editar(id=${tipoDano.id})}">Editar</a>
-        <a class="enlace-peligro" th:if="${tipoDano.estado == 'ACTIVO'}" th:href="@{/tipos-dano/{id}/eliminar(id=${tipoDano.id})}">Eliminar</a>
+        <a th:if="${@permisos.esAdmin()}" class="boton" th:href="@{/tipos-dano/{id}/editar(id=${tipoDano.id})}">Editar</a>
+        <a class="enlace-peligro" th:if="${(tipoDano.estado == 'ACTIVO') and @permisos.esAdmin()}" th:href="@{/tipos-dano/{id}/eliminar(id=${tipoDano.id})}">Eliminar</a>
         <a th:href="@{/tipos-dano}">Volver a la lista</a>
     </nav>
 </main>

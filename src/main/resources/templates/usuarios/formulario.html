@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuario | CSSP</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="contenedor">
+    <header>
+        <span class="version">Seguridad</span>
+        <h1 th:text="${usuarioId == null} ? 'Registrar usuario' : 'Editar usuario'">Registrar usuario</h1>
+    </header>
+    <section class="tarjeta">
+        <div class="alerta alerta-error" th:if="${error}" th:text="${error}"></div>
+        <form method="post" th:object="${usuarioForm}"
+              th:action="${usuarioId == null} ? @{/usuarios} : @{/usuarios/{id}/editar(id=${usuarioId})}"
+              class="formulario formulario-columna" autocomplete="off">
+            <input type="hidden" th:if="${usuarioId != null}" th:field="*{id}">
+            <label>Nombres
+                <input type="text" th:field="*{nombres}" th:errorclass="campo-invalido" maxlength="100" required>
+                <span class="mensaje-campo" th:errors="*{nombres}"></span>
+            </label>
+            <label>Apellidos
+                <input type="text" th:field="*{apellidos}" th:errorclass="campo-invalido" maxlength="100" required>
+                <span class="mensaje-campo" th:errors="*{apellidos}"></span>
+            </label>
+            <label>Correo
+                <input type="email" th:field="*{email}" th:errorclass="campo-invalido" maxlength="150" required>
+                <span class="mensaje-campo" th:errors="*{email}"></span>
+            </label>
+            <label>Nombre de usuario
+                <input type="text" th:field="*{usuario}" th:errorclass="campo-invalido" maxlength="50" required>
+                <span class="mensaje-campo" th:errors="*{usuario}"></span>
+            </label>
+            <label>Rol
+                <select th:field="*{rolId}" th:errorclass="campo-invalido" required>
+                    <option value="">Seleccione...</option>
+                    <option th:each="r : ${roles}" th:value="${r.id}" th:text="${r.nombre}"></option>
+                </select>
+                <span class="mensaje-campo" th:errors="*{rolId}"></span>
+            </label>
+            <label><span th:text="${usuarioId == null} ? 'Contraseña' : 'Nueva contraseña (opcional)'">Contraseña</span>
+                <input type="password" th:field="*{password}" th:errorclass="campo-invalido" maxlength="72" autocomplete="new-password" th:required="${usuarioId == null}">
+                <span class="mensaje-campo" th:errors="*{password}"></span>
+            </label>
+            <label>Confirmar contraseña
+                <input type="password" th:field="*{confirmacion}" th:errorclass="campo-invalido" maxlength="72" autocomplete="new-password" th:required="${usuarioId == null}">
+                <span class="mensaje-campo" th:errors="*{confirmacion}"></span>
+            </label>
+            <p class="nota">La contraseña debe tener al menos 8 caracteres y se guarda cifrada (BCrypt).</p>
+            <div class="acciones">
+                <button type="submit" th:text="${usuarioId == null} ? 'Registrar usuario' : 'Guardar cambios'">Registrar usuario</button>
+                <a th:href="@{/usuarios}">Cancelar</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

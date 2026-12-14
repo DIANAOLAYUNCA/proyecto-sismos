@@ -31,8 +31,8 @@
         </dl>
     </section>
     <nav class="acciones">
-        <a class="boton" th:href="@{/tipos-alerta/{id}/editar(id=${tipoAlerta.id})}">Editar</a>
-        <a class="enlace-peligro" th:if="${tipoAlerta.estado == 'ACTIVO'}" th:href="@{/tipos-alerta/{id}/eliminar(id=${tipoAlerta.id})}">Eliminar</a>
+        <a th:if="${@permisos.esAdmin()}" class="boton" th:href="@{/tipos-alerta/{id}/editar(id=${tipoAlerta.id})}">Editar</a>
+        <a class="enlace-peligro" th:if="${(tipoAlerta.estado == 'ACTIVO') and @permisos.esAdmin()}" th:href="@{/tipos-alerta/{id}/eliminar(id=${tipoAlerta.id})}">Eliminar</a>
         <a th:href="@{/tipos-alerta}">Volver a la lista</a>
     </nav>
 </main>

@@ -33,7 +33,21 @@ $env:DB_PASSWORD="su-clave"
 Abra http://localhost:8081/ (puerto configurable con `SERVER_PORT`).
 
 ## Inicio de sesión
-Todo requiere sesión. El seed trae usuarios de prueba, todos con la contraseña `123456` (guardada con BCrypt): `aramirez` y `cmendoza` (rol ADMIN, pueden crear, editar, eliminar e importar), `jperez` (ANALISTA), `lmendoza` (OPERADOR) e `invitado` (CONSULTA). Sin sesión se redirige a `/login`; los roles distintos de ADMIN pueden consultar pero reciben 403 al intentar crear, editar, eliminar o importar.
+Todo requiere sesión. El seed trae usuarios de prueba, todos con la contraseña `123456` (guardada con BCrypt): `aramirez` y `cmendoza` (rol ADMIN, pueden crear, editar, eliminar e importar), `jperez` (ANALISTA), `lmendoza` (OPERADOR) e `invitado` (CONSULTA). Sin sesión se redirige a `/login`. Cada rol ve y usa solo lo que tiene permitido (ver abajo); sin permiso recibe 403.
+
+## Usuarios y roles
+`/usuarios` (solo ADMIN): registrar, editar, activar y desactivar cuentas. No se borran. Las contraseñas nuevas exigen 8 caracteres como mínimo y se guardan con BCrypt. Al desactivar una cuenta o cambiar su rol o contraseña se cierran sus sesiones abiertas. Nadie puede desactivarse ni cambiarse el rol a sí mismo, y siempre queda un administrador activo.
+
+Los permisos salen de la tabla `Rol_Modulo_Permiso` y se ven en `/usuarios/roles`. Con el seed:
+
+| Rol | Puede |
+|---|---|
+| ADMIN | Todo |
+| ANALISTA | Consultar sismos, estaciones, reportes de daño y dashboard |
+| OPERADOR | Registrar y editar sismos y reportes de daño (sin eliminar), importar; sin dashboard |
+| CONSULTA | Solo consultar, incluido el dashboard |
+
+Ubicaciones, distritos, tipos y niveles los consulta cualquier usuario y solo los modifica ADMIN.
 
 ## Pruebas
 ```powershell

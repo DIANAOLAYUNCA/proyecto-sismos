@@ -34,9 +34,9 @@
         </dl>
     </section>
     <nav class="acciones">
-        <a class="boton" th:if="${reporte.estado != 'DESCARTADO'}" th:href="@{/reportes-dano/{id}/editar(id=${reporte.id})}">Editar</a>
-        <a class="enlace-peligro" th:if="${reporte.estado != 'DESCARTADO'}" th:href="@{/reportes-dano/{id}/eliminar(id=${reporte.id})}">Eliminar</a>
-        <form class="form-en-linea" method="post" th:if="${reporte.estado == 'DESCARTADO'}" th:action="@{/reportes-dano/{id}/reactivar(id=${reporte.id})}">
+        <a class="boton" th:if="${(reporte.estado != 'DESCARTADO') and @permisos.puede('REPORTE','ACTUALIZAR')}" th:href="@{/reportes-dano/{id}/editar(id=${reporte.id})}">Editar</a>
+        <a class="enlace-peligro" th:if="${(reporte.estado != 'DESCARTADO') and @permisos.puede('REPORTE','ELIMINAR')}" th:href="@{/reportes-dano/{id}/eliminar(id=${reporte.id})}">Eliminar</a>
+        <form class="form-en-linea" method="post" th:if="${(reporte.estado == 'DESCARTADO') and @permisos.puede('REPORTE','ACTUALIZAR')}" th:action="@{/reportes-dano/{id}/reactivar(id=${reporte.id})}">
             <button type="submit">Reactivar</button>
         </form>
         <a th:href="@{/reportes-dano(eventoId=${reporte.evento.id})}">Reportes de este sismo</a>
