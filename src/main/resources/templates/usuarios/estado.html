@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estado de la cuenta | CSSP</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="contenedor">
+    <header>
+        <span class="version">Seguridad</span>
+        <h1 th:text="${cuenta.estado == 'ACTIVO'} ? 'Desactivar cuenta' : 'Activar cuenta'">Estado de la cuenta</h1>
+    </header>
+    <section class="tarjeta">
+        <p>Cuenta <strong th:text="${cuenta.usuario}"></strong> de <span th:text="${cuenta.nombres + ' ' + cuenta.apellidos}"></span>.</p>
+        <p class="nota" th:if="${cuenta.estado == 'ACTIVO'}">No podrá iniciar sesión y, si tiene una sesión abierta, se cerrará. Sus registros se conservan y puedes activarla de nuevo.</p>
+        <p class="nota" th:if="${cuenta.estado != 'ACTIVO'}">Podrá volver a iniciar sesión con su contraseña actual.</p>
+        <form method="post" th:action="@{/usuarios/{id}/estado(id=${cuenta.id})}" class="acciones">
+            <input type="hidden" name="activar" th:value="${cuenta.estado != 'ACTIVO'}">
+            <button type="submit" th:classappend="${cuenta.estado == 'ACTIVO'} ? 'boton-peligro'"
+                    th:text="${cuenta.estado == 'ACTIVO'} ? 'Confirmar desactivación' : 'Confirmar activación'">Confirmar</button>
+            <a th:href="@{/usuarios}">Cancelar</a>
+        </form>
+    </section>
+</main>
+</body>
+</html>

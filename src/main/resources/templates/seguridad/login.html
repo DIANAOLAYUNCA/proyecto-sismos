@@ -19,6 +19,7 @@
                 <div class="alert alert-danger" th:if="${param.error}">
                   Usuario o contraseña incorrectos.
                 </div>
+                <div class="alert alert-warning" th:if="${param.expirada}">Tu sesión se cerró porque cambió tu cuenta. Vuelve a iniciar sesión.</div>
                 <div class="alert alert-success" th:if="${param.logout}">
                   La sesión se cerró correctamente.
                 </div>

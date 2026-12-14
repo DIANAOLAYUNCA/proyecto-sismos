@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roles y permisos | CSSP</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="contenedor">
+    <header>
+        <span class="version">Seguridad</span>
+        <h1>Roles y permisos</h1>
+    </header>
+    <p class="nota">Cada rol ve y usa solo lo que marca su tabla. Las ubicaciones, distritos, tipos y niveles los consulta cualquier usuario y solo los modifica el administrador.</p>
+    <section class="tarjeta" th:each="entrada : ${permisosPorRol}">
+        <h2 th:text="${entrada.key.nombre + ' (' + entrada.key.codigo + ')'}"></h2>
+        <div class="tabla-scroll">
+            <table>
+                <thead>
+                    <tr><th>Módulo</th><th>Ver</th><th>Crear</th><th>Editar</th><th>Eliminar</th></tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${entrada.value}">
+                        <td th:text="${p.modulo.nombre}"></td>
+                        <td th:text="${p.puedeLeer} ? 'Sí' : '—'"></td>
+                        <td th:text="${p.puedeCrear} ? 'Sí' : '—'"></td>
+                        <td th:text="${p.puedeActualizar} ? 'Sí' : '—'"></td>
+                        <td th:text="${p.puedeEliminar} ? 'Sí' : '—'"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <nav class="acciones"><a th:href="@{/usuarios}">Volver a usuarios</a></nav>
+</main>
+</body>
+</html>

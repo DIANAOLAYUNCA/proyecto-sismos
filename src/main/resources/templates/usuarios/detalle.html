@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de usuario | CSSP</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="contenedor">
+    <header>
+        <span class="version">Seguridad</span>
+        <h1 th:text="${cuenta.nombres + ' ' + cuenta.apellidos}">Usuario</h1>
+    </header>
+    <div class="alerta alerta-exito" th:if="${exito}" th:text="${exito}"></div>
+    <section class="tarjeta">
+        <p><strong>Usuario:</strong> <span th:text="${cuenta.usuario}"></span></p>
+        <p><strong>Correo:</strong> <span th:text="${cuenta.email}"></span></p>
+        <p><strong>Rol:</strong> <span th:text="${cuenta.rol.nombre}"></span></p>
+        <p><strong>Estado:</strong> <span th:text="${cuenta.estado}"></span></p>
+        <p><strong>Registrado:</strong>
+            <span th:text="${#temporals.format(cuenta.creacionFecha, 'dd/MM/yyyy HH:mm') + ' por ' + cuenta.creacionUsuario}"></span></p>
+        <p th:if="${cuenta.actualizacionFecha != null}"><strong>Última modificación:</strong>
+            <span th:text="${#temporals.format(cuenta.actualizacionFecha, 'dd/MM/yyyy HH:mm') + ' por ' + cuenta.actualizacionUsuario}"></span></p>
+    </section>
+    <nav class="acciones">
+        <a class="boton" th:if="${@permisos.puede('USUARIO','ACTUALIZAR')}" th:href="@{/usuarios/{id}/editar(id=${cuenta.id})}">Editar</a>
+        <a th:if="${@permisos.puede('USUARIO','ACTUALIZAR') and cuenta.usuario != #authentication.name}"
+           th:href="@{/usuarios/{id}/estado(id=${cuenta.id})}"
+           th:text="${cuenta.estado == 'ACTIVO'} ? 'Desactivar cuenta' : 'Activar cuenta'">Desactivar cuenta</a>
+        <a th:href="@{/usuarios}">Volver a la lista</a>
+    </nav>
+</main>
+</body>
+</html>
