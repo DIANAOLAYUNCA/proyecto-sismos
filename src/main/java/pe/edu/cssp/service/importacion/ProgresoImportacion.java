@@ -33,6 +33,7 @@ public class ProgresoImportacion {
     private volatile String hilo;
     private volatile LocalDateTime inicio;
     private volatile LocalDateTime fin;
+    private volatile boolean abortada;
 
     public ProgresoImportacion(int id, String archivo, String usuario, int total) {
         this.id = id;
@@ -47,9 +48,19 @@ public class ProgresoImportacion {
         estado = Estado.EN_PROCESO;
     }
 
-    public void terminar() {
+    /** El hilo recorrió todas las filas. Todavía no se informa como terminada: falta guardar el historial. */
+    public void finDelTrabajo() {
         fin = LocalDateTime.now();
-        estado = rechazadas.get() > 0 ? Estado.CON_ERRORES : Estado.COMPLETADO;
+    }
+
+    /** Estado con el que quedará la importación. Sin {@code fin} significa que el hilo se cortó antes de acabar. */
+    public Estado estadoFinal() {
+        return !abortada && fin != null && rechazadas.get() == 0 ? Estado.COMPLETADO : Estado.CON_ERRORES;
+    }
+
+    /** Publica el estado final; se llama cuando el historial ya está guardado. */
+    public void terminar() {
+        estado = estadoFinal();
     }
 
     public void importada() { importadas.incrementAndGet(); procesadas.incrementAndGet(); }
@@ -77,7 +88,7 @@ public class ProgresoImportacion {
         }
         error(0, "La importación se detuvo: " + motivo);
         fin = LocalDateTime.now();
-        estado = Estado.CON_ERRORES;
+        abortada = true;
     }
 
     private void error(int linea, String motivo) {

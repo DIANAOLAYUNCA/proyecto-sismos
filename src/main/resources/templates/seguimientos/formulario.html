@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguimiento | CSSP</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="contenedor">
+    <header>
+        <span class="version">Sistema de sismos</span>
+        <h1 th:text="${seguimientoId == null} ? 'Registrar seguimiento' : 'Editar seguimiento'">Registrar seguimiento</h1>
+    </header>
+    <section class="tarjeta">
+        <div class="alerta alerta-error" th:if="${error}" th:text="${error}"></div>
+        <form method="post" th:object="${seguimientoForm}"
+              th:action="${seguimientoId == null} ? @{/seguimientos} : @{/seguimientos/{id}/editar(id=${seguimientoId})}"
+              class="formulario formulario-columna">
+            <label th:if="${seguimientoId == null}">Sismo
+                <select th:field="*{eventoId}" th:errorclass="campo-invalido" required>
+                    <option value="">Seleccione...</option>
+                    <option th:each="e : ${eventos}" th:value="${e.id}" th:text="${e.codigo + ' - ' + e.referencia}"></option>
+                </select>
+                <span class="mensaje-campo" th:errors="*{eventoId}"></span>
+            </label>
+            <th:block th:if="${seguimientoId != null}">
+                <input type="hidden" th:field="*{eventoId}">
+                <p class="nota">Sismo: <strong th:text="${actual.evento.codigo + ' - ' + actual.evento.referencia}"></strong></p>
+            </th:block>
+            <label>Responsable
+                <select th:field="*{responsableId}" th:errorclass="campo-invalido" required>
+                    <option value="">Seleccione...</option>
+                    <option th:if="${actual != null and (actual.responsable.estado != 'ACTIVO' or actual.responsable.rol.codigo == 'CONSULTA')}"
+                            th:value="${actual.responsable.id}" th:text="${actual.responsable.nombres + ' ' + actual.responsable.apellidos}"></option>
+                    <option th:each="u : ${responsables}" th:value="${u.id}" th:text="${u.nombres + ' ' + u.apellidos}"></option>
+                </select>
+                <span class="mensaje-campo" th:errors="*{responsableId}"></span>
+            </label>
+            <label>Estado
+                <select th:field="*{estado}" th:errorclass="campo-invalido" required>
+                    <option value="REGISTRADO">REGISTRADO</option>
+                    <option value="EN_EVALUACION">EN_EVALUACION</option>
+                    <option value="EN_SEGUIMIENTO">EN_SEGUIMIENTO</option>
+                    <option value="CERRADO">CERRADO</option>
+                </select>
+                <span class="mensaje-campo" th:errors="*{estado}"></span>
+            </label>
+            <label>Observaciones
+                <textarea th:field="*{observaciones}" th:errorclass="campo-invalido" maxlength="2000" rows="4" required></textarea>
+                <span class="mensaje-campo" th:errors="*{observaciones}"></span>
+            </label>
+            <label>Acciones realizadas (opcional)
+                <textarea th:field="*{acciones}" th:errorclass="campo-invalido" maxlength="2000" rows="4"></textarea>
+                <span class="mensaje-campo" th:errors="*{acciones}"></span>
+            </label>
+            <p class="nota">El estado del seguimiento más reciente pasa a ser el estado del sismo.</p>
+            <div class="acciones">
+                <button type="submit" th:text="${seguimientoId == null} ? 'Registrar seguimiento' : 'Guardar cambios'">Registrar seguimiento</button>
+                <a th:href="@{/seguimientos}">Cancelar</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

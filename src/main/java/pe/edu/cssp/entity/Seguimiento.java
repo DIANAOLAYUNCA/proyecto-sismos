@@ -29,7 +29,7 @@ public class Seguimiento {
     @JoinColumn(name = "responsable_id", nullable = false)
     private Usuario responsable;
     
-    @Column(name = "acciones")
+    @Column(name = "acciones", columnDefinition = "TEXT")
     private String acciones;
     
     @Column(name = "estado", nullable = false, length = 20)

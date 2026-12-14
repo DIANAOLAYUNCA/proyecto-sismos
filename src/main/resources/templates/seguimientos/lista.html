@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguimientos | CSSP</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="contenedor">
+    <header>
+        <span class="version">Sistema de sismos</span>
+        <h1>Seguimiento de sismos</h1>
+    </header>
+
+    <nav class="acciones" th:if="${@permisos.puede('SEGUIMIENTO','CREAR')}">
+        <a class="boton" th:href="@{/seguimientos/nuevo}">Registrar seguimiento</a>
+    </nav>
+
+    <div class="alerta alerta-exito" th:if="${exito}" th:text="${exito}"></div>
+    <div class="alerta alerta-error" th:if="${error}" th:text="${error}"></div>
+
+    <section class="tarjeta">
+        <form method="get" th:action="@{/seguimientos}" class="filtro">
+            <label>Buscar
+                <input type="search" name="q" th:value="${textoBuscado}" maxlength="100" placeholder="Código, referencia o responsable">
+            </label>
+            <label>Estado
+                <select name="estado">
+                    <option value="">Todos</option>
+                    <option value="REGISTRADO" th:selected="${estadoSeleccionado == 'REGISTRADO'}">REGISTRADO</option>
+                    <option value="EN_EVALUACION" th:selected="${estadoSeleccionado == 'EN_EVALUACION'}">EN_EVALUACION</option>
+                    <option value="EN_SEGUIMIENTO" th:selected="${estadoSeleccionado == 'EN_SEGUIMIENTO'}">EN_SEGUIMIENTO</option>
+                    <option value="CERRADO" th:selected="${estadoSeleccionado == 'CERRADO'}">CERRADO</option>
+                </select>
+            </label>
+            <input type="hidden" name="tamano" th:value="${pagina.tamano}">
+            <input type="hidden" name="orden" th:value="${pagina.orden}">
+            <input type="hidden" name="dir" th:value="${pagina.dir}">
+            <button type="submit">Buscar</button>
+            <a th:href="@{/seguimientos}">Limpiar</a>
+        </form>
+    </section>
+
+    <section class="tarjeta">
+        <h2>Seguimientos encontrados: <span th:text="${pagina.totalElementos}">0</span></h2>
+        <div class="tabla-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th><a class="orden" th:href="${pagina.urlOrden('sismo')}">Sismo <span th:text="${pagina.flecha('sismo')}"></span></a></th>
+                        <th>Referencia</th>
+                        <th><a class="orden" th:href="${pagina.urlOrden('responsable')}">Responsable <span th:text="${pagina.flecha('responsable')}"></span></a></th>
+                        <th><a class="orden" th:href="${pagina.urlOrden('estado')}">Estado <span th:text="${pagina.flecha('estado')}"></span></a></th>
+                        <th><a class="orden" th:href="${pagina.urlOrden('fecha')}">Registrado <span th:text="${pagina.flecha('fecha')}"></span></a></th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${#lists.isEmpty(pagina.items)}">
+                        <td colspan="6" class="vacio">No se encontraron seguimientos.</td>
+                    </tr>
+                    <tr th:each="s : ${pagina.items}">
+                        <td th:text="${s.evento.codigo}"></td>
+                        <td th:text="${s.evento.referencia}"></td>
+                        <td th:text="${s.responsable.apellidos + ', ' + s.responsable.nombres}"></td>
+                        <td th:text="${s.estado}"></td>
+                        <td th:text="${#temporals.format(s.creacionFecha, 'dd/MM/yyyy HH:mm')}"></td>
+                        <td class="acciones-tabla">
+                            <a class="accion-ver" th:href="@{/seguimientos/{id}(id=${s.id})}">Ver</a>
+                            <a class="accion-editar" th:if="${@permisos.puede('SEGUIMIENTO','ACTUALIZAR')}" th:href="@{/seguimientos/{id}/editar(id=${s.id})}">Editar</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:replace="~{fragments/paginacion :: barra(${pagina})}"></div>
+    </section>
+</main>
+</body>
+</html>

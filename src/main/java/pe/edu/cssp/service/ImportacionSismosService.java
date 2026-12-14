@@ -180,12 +180,13 @@ public class ImportacionSismosService {
                 }
             }
             if (!lote.isEmpty()) guardar(progreso, lote, primeraLineaLote, csv.getFilas().get(csv.getFilas().size() - 1).getLinea());
-            progreso.terminar();
+            progreso.finDelTrabajo();
         } catch (RuntimeException ex) {
             log.error("La importación {} falló", progreso.getId(), ex);
             progreso.abortar(ex.getMessage() == null ? ex.getClass().getSimpleName() : ex.getMessage());
         } finally {
             cerrarHistorico(progreso);
+            progreso.terminar();
             log.info("Hilo {} terminó la importación {}: {} importadas, {} omitidas, {} rechazadas en {} s",
                     progreso.getHilo(), progreso.getId(), progreso.getImportadas(), progreso.getOmitidas(),
                     progreso.getRechazadas(), progreso.getSegundos());
@@ -208,7 +209,7 @@ public class ImportacionSismosService {
                 h.setFechaFin(progreso.getFin() == null ? LocalDateTime.now() : progreso.getFin());
                 h.setRegistrosProcesados(progreso.getImportadas() + progreso.getOmitidas());
                 h.setRegistrosError(progreso.getRechazadas());
-                h.setEstado(progreso.getEstado() == ProgresoImportacion.Estado.COMPLETADO ? "COMPLETADO" : "CON_ERRORES");
+                h.setEstado(progreso.estadoFinal() == ProgresoImportacion.Estado.COMPLETADO ? "COMPLETADO" : "CON_ERRORES");
                 h.setDetalleErrores(progreso.getErrores().isEmpty() ? null : String.join("\n", progreso.getErrores()));
                 h.setActualizacionFecha(LocalDateTime.now());
                 h.setActualizacionUsuario(progreso.getUsuario());
