@@ -152,6 +152,7 @@ CREATE TABLE Estacion (
     id                    INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     codigo                VARCHAR(20)   NOT NULL,
     nombre                VARCHAR(150)  NOT NULL,
+    direccion             VARCHAR(220)  NULL,
     ubicacion_id          INT UNSIGNED  NOT NULL,
     distrito_id           INT UNSIGNED  NULL,
     latitud               DECIMAL(9,6)  NOT NULL,

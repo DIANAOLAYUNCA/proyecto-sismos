@@ -15,11 +15,13 @@
         <h1>Detalle de la estación</h1>
     </header>
     <div class="alerta alerta-exito" th:if="${exito}" th:text="${exito}"></div>
+    <div class="detalle-mapa">
     <section class="tarjeta detalle">
         <dl>
             <div><dt>ID</dt><dd th:text="${estacion.id}"></dd></div>
             <div><dt>Código</dt><dd th:text="${estacion.codigo}"></dd></div>
             <div><dt>Nombre</dt><dd th:text="${estacion.nombre}"></dd></div>
+            <div><dt>Dirección</dt><dd th:text="${estacion.direccion}"></dd></div>
             <div><dt>Ubicación</dt><dd th:text="${estacion.ubicacion.codigo + ' - ' + estacion.ubicacion.nombre}"></dd></div>
             <div><dt>Distrito</dt><dd th:text="${estacion.distrito != null ? estacion.distrito.provincia.nombre + ' - ' + estacion.distrito.nombre : ''}"></dd></div>
             <div><dt>Latitud</dt><dd th:text="${estacion.latitud}"></dd></div>
@@ -32,6 +34,21 @@
             <div><dt>Usuario de actualización</dt><dd th:text="${estacion.actualizacionUsuario}"></dd></div>
         </dl>
     </section>
+    <section class="tarjeta mapa">
+        <div class="mapa-cabecera">
+            <div>
+                <h2>Lugar de la estación</h2>
+                <p class="subtitulo">Mapa externo incrustado</p>
+            </div>
+            <a class="boton" th:href="${mapaBusquedaUrl}" target="_blank" rel="noopener">Ver en Google Maps</a>
+        </div>
+        <iframe th:if="${mapaEmbedUrl}" class="mapa-marco" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" th:src="${mapaEmbedUrl}"></iframe>
+        <div th:unless="${mapaEmbedUrl}" class="nota">
+            Configura <code>erp.integraciones.google-maps-api-key</code> para habilitar el mapa incrustado. El enlace externo continúa disponible sin clave.
+        </div>
+    </section>
+    </div>
+     
     <nav class="acciones">
         <a class="boton" th:href="@{/estaciones/{id}/editar(id=${estacion.id})}">Editar</a>
         <a class="enlace-peligro" th:if="${estacion.estado == 'ACTIVA'}" th:href="@{/estaciones/{id}/eliminar(id=${estacion.id})}">Eliminar</a>

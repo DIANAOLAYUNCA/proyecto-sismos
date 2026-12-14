@@ -15,6 +15,7 @@
         <h1>Detalle del sismo</h1>
     </header>
     <div class="alerta alerta-exito" th:if="${exito}" th:text="${exito}"></div>
+     <div class="detalle-mapa">
     <section class="tarjeta detalle">
         <dl>
             <div><dt>ID</dt><dd th:text="${evento.id}"></dd></div>
@@ -37,6 +38,20 @@
             <div><dt>Usuario de actualización</dt><dd th:text="${evento.actualizacionUsuario}"></dd></div>
         </dl>
     </section>
+        <section class="tarjeta mapa">
+            <div class="mapa-cabecera">
+                <div>
+                    <h2>Lugar del sismo</h2>
+                    <p class="subtitulo">Mapa externo incrustado</p>
+                </div>
+                <a class="boton" th:href="${mapaBusquedaUrl}" target="_blank" rel="noopener">Ver en Google Maps</a>
+            </div>
+            <iframe th:if="${mapaEmbedUrl}" class="mapa-marco" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" th:src="${mapaEmbedUrl}"></iframe>
+            <div th:unless="${mapaEmbedUrl}" class="nota">
+                Configura <code>erp.integraciones.google-maps-api-key</code> para habilitar el mapa incrustado. El enlace externo continúa disponible sin clave.
+            </div>
+        </section>
+     </div>
     <nav class="acciones">
         <a class="boton" th:href="@{/eventos/{id}/editar(id=${evento.id})}">Editar</a>
         <a class="enlace-peligro" th:if="${evento.estado != 'INACTIVO'}" th:href="@{/eventos/{id}/eliminar(id=${evento.id})}">Eliminar</a>

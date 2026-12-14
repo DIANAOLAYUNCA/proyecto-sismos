@@ -2403,26 +2403,26 @@ INSERT INTO Ubicacion (id, codigo, nombre, tipo, estado, creacion_fecha, creacio
 -- ============================================================
 -- Estacion 
 -- ============================================================
-INSERT INTO Estacion (id, codigo, nombre, ubicacion_id, latitud, longitud, instalacion_fecha, estado, creacion_fecha, creacion_usuario, actualizacion_fecha, actualizacion_usuario) VALUES
-(1, 'EST-001', 'Estación Sismológica Characato - Arequipa', 4, -16.465000, -71.488000, '2015-03-10', 'ACTIVA', NOW(), 'sistema', NULL, NULL),
-(2, 'EST-002', 'Estación Sismológica Cusco', 8, -13.532000, -71.967500, '2018-07-22', 'ACTIVA', NOW(), 'sistema', NULL, NULL);
+INSERT INTO Estacion (id, codigo, nombre, direccion,ubicacion_id, distrito_id,latitud, longitud, instalacion_fecha, estado, creacion_fecha, creacion_usuario, actualizacion_fecha, actualizacion_usuario) VALUES
+(1, 'EST-001', 'Estación Sismológica Characato - Arequipa','Plaza de Armas de Characato, Characato, Arequipa', 4, 339, -16.465000, -71.488000, '2015-03-10', 'ACTIVA', NOW(), 'sistema', NULL, NULL),
+(2, 'EST-002', 'Estación Sismológica Cusco','Plaza de Armas del Cusco, Cusco', 8, 697, -13.532000, -71.967500, '2018-07-22', 'ACTIVA', NOW(), 'sistema', NULL, NULL);
 
 -- ============================================================
 -- Evento 
 -- ============================================================
-INSERT INTO Evento (id, estacion_id, codigo, fecha_hora, magnitud, profundidad, latitud, longitud, referencia, ubicacion_id, tipo_alerta_id, afectacion_nivel_id, estado, creacion_fecha, creacion_usuario, actualizacion_fecha, actualizacion_usuario) VALUES
-(1, 1, 'SIS-2026-0001', '2026-08-18 14:32:00', 5.60, 34.00, -16.409000, -71.537500, 'Cercanías de la ciudad de Arequipa', 4, 2, 2, 'EN_SEGUIMIENTO', NOW(), 'operador', NULL, NULL),
-(2, 2, 'SIS-2026-0002', '2026-09-02 03:10:00', 4.20, 60.00, -13.532000, -71.967500, 'Cercanías de la ciudad del Cusco', 8, 1, 1, 'REGISTRADO', NOW(), 'operador', NULL, NULL),
-(3,1,'SIS-2026-0003','2026-09-05 01:18:00',4.10,42.00,-16.120000,-72.480000,'A 38 km al suroeste de Camaná, Arequipa',4,1,1,'REGISTRADO',NOW(),'operador',NULL,NULL),
-(4,2,'SIS-2026-0004','2026-09-09 06:42:00',4.50,78.00,-15.620000,-71.820000,'A 24 km al norte de Chivay, Arequipa',4,2,2,'EN_SEGUIMIENTO',NOW(),'operador',NULL,NULL),
-(5,1,'SIS-2026-0005','2026-09-14 11:07:00',3.80,35.00,-16.350000,-71.520000,'A 12 km al noreste de Arequipa, Arequipa',4,1,1,'REGISTRADO',NOW(),'operador',NULL,NULL),
-(6,2,'SIS-2026-0006','2026-09-27 18:26:00',4.30,51.00,-13.740000,-71.980000,'A 27 km al sureste de Cusco, Cusco',8,2,2,'EN_SEGUIMIENTO',NOW(),'operador',NULL,NULL),
-(7,1,'SIS-2026-0007','2026-10-03 02:14:00',4.00,39.00,-16.780000,-72.120000,'A 29 km al sur de Mollendo, Arequipa',4,1,1,'REGISTRADO',NOW(),'operador',NULL,NULL),
-(8,2,'SIS-2026-0008','2026-10-12 15:48:00',4.60,92.00,-13.210000,-72.050000,'A 18 km al noreste de Anta, Cusco',8,2,2,'EN_SEGUIMIENTO',NOW(),'operador',NULL,NULL),
-(9,1,'SIS-2026-0009','2026-10-26 20:39:00',4.40,58.00,-16.250000,-71.650000,'A 20 km al este de Yura, Arequipa',4,1,1,'REGISTRADO',NOW(),'operador',NULL,NULL),
-(10,2,'SIS-2026-0010','2026-11-19 03:22:00',4.20,44.00,-13.880000,-71.650000,'A 35 km al oeste de Urcos, Cusco',8,1,1,'REGISTRADO',NOW(),'operador',NULL,NULL),
-(11,1,'SIS-2026-0011','2026-11-20 08:11:00',4.80,73.00,-16.350000,-73.050000,'A 35 km al oeste de Atico, Arequipa',4,2,2,'EN_SEGUIMIENTO',NOW(),'operador',NULL,NULL),
-(12,2,'SIS-2026-0012','2026-11-21 12:34:00',5.10,96.00,-13.520000,-71.850000,'A 15 km al suroeste de Cusco, Cusco',8,3,3,'EN_SEGUIMIENTO',NOW(),'operador',NULL,NULL);
+INSERT INTO Evento (id, estacion_id, codigo, fecha_hora, magnitud, profundidad, latitud, longitud, referencia, ubicacion_id, distrito_id, tipo_alerta_id, afectacion_nivel_id, estado, creacion_fecha, creacion_usuario, actualizacion_fecha, actualizacion_usuario) VALUES
+(1, 1, 'SIS-2026-0001', '2026-08-18 14:32:00', 5.60, 34.00, -16.409000, -71.537500, 'Basílica Catedral de Arequipa, Plaza de Armas s/n, Cercado, Arequipa', 4, 335, 2, 2, 'EN_SEGUIMIENTO', NOW(), 'operador', NULL, NULL),
+(2, 2, 'SIS-2026-0002', '2026-09-02 03:10:00', 4.20, 60.00, -13.532000, -71.967500,'Convento de Santo Domingo - Qorikancha, Calle Santo Domingo s/n, Av. El Sol, Cusco', 8, 697, 1, 1, 'REGISTRADO', NOW(), 'operador', NULL, NULL),
+(3,1,'SIS-2026-0003','2026-09-05 01:18:00',4.10,42.00,-16.120000,-72.480000,'Playa La Punta, Camaná, Arequipa',4,364,1,1,'REGISTRADO',NOW(),'operador',NULL,NULL),
+(4,2,'SIS-2026-0004','2026-09-09 06:42:00',4.50,78.00,-15.620000,-71.820000,'Baños termales La Calera, Chivay, Caylloma, Arequipa',4,399,2,2,'EN_SEGUIMIENTO',NOW(),'operador',NULL,NULL),
+(5,1,'SIS-2026-0005','2026-09-14 11:07:00',3.80,35.00,-16.350000,-71.520000,'Monasterio de Santa Catalina, Calle Santa Catalina 301, Cercado, Arequipa',4,335,1,1,'REGISTRADO',NOW(),'operador',NULL,NULL),
+(6,2,'SIS-2026-0006','2026-09-27 18:26:00',4.30,51.00,-13.740000,-71.980000,'Parque De Dinosaurios oropesa, Carretera Cusco - Urcos, Oropesa, Quispicanchi, Cusco',8,800,2,2,'EN_SEGUIMIENTO',NOW(),'operador',NULL,NULL),
+(7,1,'SIS-2026-0007','2026-10-03 02:14:00',4.00,39.00,-16.780000,-72.120000,'Playa Catarindo, Mollendo, Islay, Arequipa',4,427,1,1,'REGISTRADO',NOW(),'operador',NULL,NULL),
+(8,2,'SIS-2026-0008','2026-10-12 15:48:00',4.60,92.00,-13.210000,-72.050000,'Plaza Mayor de Cuzco, Anta, Cusco' ,8,712,2,2,'EN_SEGUIMIENTO',NOW(),'operador',NULL,NULL),
+(9,1,'SIS-2026-0009','2026-10-26 20:39:00',4.40,58.00,-16.250000,-71.650000,'Baños termales de Yura, Yura, Arequipa',4,362,1,1,'REGISTRADO',NOW(),'operador',NULL,NULL),
+(10,2,'SIS-2026-0010','2026-11-19 03:22:00',4.20,44.00,-13.880000,-71.650000,'La Casona De Lucre, Lucre, Quispicanchi, Cusco',8,797,1,1,'REGISTRADO',NOW(),'operador',NULL,NULL),
+(11,1,'SIS-2026-0011','2026-11-20 08:11:00',4.80,73.00,-16.350000,-73.050000,'Estadio Municipal de Atico, Atico, Caravelí, Arequipa',4,374,2,2,'EN_SEGUIMIENTO',NOW(),'operador',NULL,NULL),
+(12,2,'SIS-2026-0012','2026-11-21 12:34:00',5.10,96.00,-13.520000,-71.850000,'Mercado Central de San Pedro, Calle Santa Clara s/n, Cusco',8,697,3,3,'EN_SEGUIMIENTO',NOW(),'operador',NULL,NULL);
 
 -- ============================================================
 -- Seguimiento (línea de tiempo de seguimiento del Evento 1)
@@ -2468,4 +2468,4 @@ INSERT INTO Importacion_Historico (id, usuario_id, nombre_archivo, fecha_inicio,
 (1, 1, 'historico_sismos_2025.csv', '2026-01-15 08:00:00', '2026-01-15 08:04:32', 50000, 50000, 0, 'COMPLETADO', NULL, NOW(), 'admin', NULL, NULL),
 (2, 1, 'historico_sismos_2024.csv', '2026-01-16 09:00:00', NULL, 32000, 18500, 12, 'EN_PROCESO', 'Fila 245: magnitud inválida; Fila 812: fecha futura', NOW(), 'admin', NULL, NULL);
 
-SET FOREIGN_KEY_CHECKS = 1;
+SET FOREIGN_KEY_CHECKS = 1;
