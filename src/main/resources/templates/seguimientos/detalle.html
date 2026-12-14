@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del seguimiento | CSSP</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="contenedor">
+    <header>
+        <span class="version">Sistema de sismos</span>
+        <h1>Detalle del seguimiento</h1>
+    </header>
+    <div class="alerta alerta-exito" th:if="${exito}" th:text="${exito}"></div>
+    <section class="tarjeta detalle">
+        <dl>
+            <div><dt>Sismo</dt><dd th:text="${seguimiento.evento.codigo + ' - ' + seguimiento.evento.referencia}"></dd></div>
+            <div><dt>Responsable</dt><dd th:text="${seguimiento.responsable.nombres + ' ' + seguimiento.responsable.apellidos}"></dd></div>
+            <div><dt>Estado</dt><dd th:text="${seguimiento.estado}"></dd></div>
+            <div><dt>Observaciones</dt><dd th:text="${seguimiento.observaciones}"></dd></div>
+            <div><dt>Acciones realizadas</dt><dd th:text="${seguimiento.acciones}"></dd></div>
+            <div><dt>Fecha de registro</dt><dd th:text="${seguimiento.creacionFecha}"></dd></div>
+            <div><dt>Usuario de creación</dt><dd th:text="${seguimiento.creacionUsuario}"></dd></div>
+            <div><dt>Fecha de actualización</dt><dd th:text="${seguimiento.actualizacionFecha}"></dd></div>
+            <div><dt>Usuario de actualización</dt><dd th:text="${seguimiento.actualizacionUsuario}"></dd></div>
+        </dl>
+    </section>
+    <nav class="acciones">
+        <a class="boton" th:if="${@permisos.puede('SEGUIMIENTO','ACTUALIZAR')}" th:href="@{/seguimientos/{id}/editar(id=${seguimiento.id})}">Editar</a>
+        <a th:href="@{/eventos/{id}(id=${seguimiento.evento.id})}">Ver el sismo</a>
+        <a th:href="@{/seguimientos}">Volver a la lista</a>
+    </nav>
+</main>
+</body>
+</html>

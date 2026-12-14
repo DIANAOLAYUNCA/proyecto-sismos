@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import pe.edu.cssp.entity.Evento;
 import pe.edu.cssp.service.EventoService;
+import pe.edu.cssp.service.SeguimientoService;
 import pe.edu.cssp.web.error.ReglaNegocioException;
 import pe.edu.cssp.web.form.EventoForm;
 import jakarta.servlet.http.HttpServletRequest;
@@ -36,7 +37,10 @@ public class EventoController {
 
     private final EventoService eventoService;
     private final MapaEventoService mapaEventoService;
-    public EventoController(EventoService eventoService, MapaEventoService mapaEventoService) {
+    private final SeguimientoService seguimientoService;
+    public EventoController(EventoService eventoService, MapaEventoService mapaEventoService,
+                            SeguimientoService seguimientoService) {
+        this.seguimientoService = seguimientoService;
         this.eventoService = eventoService;
         this.mapaEventoService = mapaEventoService;
     }
@@ -75,6 +79,7 @@ public class EventoController {
     public String detalle(@PathVariable int id, Model model) {
         Evento evento = eventoService.buscarPorId(id);
         model.addAttribute("evento", evento);
+        model.addAttribute("seguimientos", seguimientoService.delEvento(id));
         model.addAttribute("mapaEmbedUrl", mapaEventoService.urlEmbed(evento).orElse(null));
         model.addAttribute("mapaBusquedaUrl", mapaEventoService.urlBusqueda(evento));
         return "sismos/detalle";

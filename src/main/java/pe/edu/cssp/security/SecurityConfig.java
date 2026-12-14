@@ -40,6 +40,7 @@ public class SecurityConfig {
                     modulo(autorizacion, "EVENTO", "/eventos");
                     modulo(autorizacion, "ESTACION", "/estaciones");
                     modulo(autorizacion, "REPORTE", "/reportes-dano");
+                    modulo(autorizacion, "SEGUIMIENTO", "/seguimientos");
                     autorizacion.requestMatchers("/", "/dashboard", "/reportes")
                             .hasAnyAuthority(permiso("DASHBOARD", "LEER"));
 

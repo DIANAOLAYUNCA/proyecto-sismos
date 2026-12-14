@@ -52,7 +52,26 @@
             </div>
         </section>
      </div>
+    <section class="tarjeta" th:if="${@permisos.puede('SEGUIMIENTO','LEER')}">
+        <h2>Seguimiento del sismo</h2>
+        <p th:if="${#lists.isEmpty(seguimientos)}" class="nota">Este sismo todavía no tiene seguimientos.</p>
+        <div class="tabla-scroll" th:unless="${#lists.isEmpty(seguimientos)}">
+            <table>
+                <thead><tr><th>Registrado</th><th>Responsable</th><th>Estado</th><th>Observaciones</th><th>Acciones</th></tr></thead>
+                <tbody>
+                    <tr th:each="s : ${seguimientos}">
+                        <td th:text="${#temporals.format(s.creacionFecha, 'dd/MM/yyyy HH:mm')}"></td>
+                        <td th:text="${s.responsable.nombres + ' ' + s.responsable.apellidos}"></td>
+                        <td th:text="${s.estado}"></td>
+                        <td th:text="${s.observaciones}"></td>
+                        <td class="acciones-tabla"><a class="accion-ver" th:href="@{/seguimientos/{id}(id=${s.id})}">Ver</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
     <nav class="acciones">
+        <a th:if="${evento.estado != 'INACTIVO' and evento.estado != 'CERRADO' and @permisos.puede('SEGUIMIENTO','CREAR')}" th:href="@{/seguimientos/nuevo(eventoId=${evento.id})}">Registrar seguimiento</a>
         <a th:if="${@permisos.puede('EVENTO','ACTUALIZAR')}" class="boton" th:href="@{/eventos/{id}/editar(id=${evento.id})}">Editar</a>
         <a class="enlace-peligro" th:if="${(evento.estado != 'INACTIVO') and @permisos.puede('EVENTO','ELIMINAR')}" th:href="@{/eventos/{id}/eliminar(id=${evento.id})}">Eliminar</a>
         <a th:if="${(evento.estado != 'INACTIVO') and @permisos.puede('REPORTE','CREAR')}" th:href="@{/reportes-dano/nuevo(eventoId=${evento.id})}">Registrar reporte de daño</a>

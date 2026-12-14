@@ -167,6 +167,7 @@
       <ul class="navbar-enlaces" id="menu-principal">
         <li th:if="${@permisos.puede('DASHBOARD','LEER')}"><a th:href="@{/reportes}" data-ruta="/reportes">Dashboard</a></li>
         <li th:if="${@permisos.puede('EVENTO','LEER')}"><a th:href="@{/eventos}" data-ruta="/eventos">Sismos</a></li>
+        <li th:if="${@permisos.puede('SEGUIMIENTO','LEER')}"><a th:href="@{/seguimientos}" data-ruta="/seguimientos">Seguimiento</a></li>
         <li th:if="${@permisos.puede('REPORTE','LEER')}"><a th:href="@{/reportes-dano}" data-ruta="/reportes-dano">Daños</a></li>
         <li th:if="${@permisos.puede('ESTACION','LEER')}"><a th:href="@{/estaciones}" data-ruta="/estaciones">Estaciones</a></li>
         <li><a th:href="@{/ubicaciones}" data-ruta="/ubicaciones">Ubicaciones</a></li>
